@@ -1,8 +1,10 @@
 name: Release
 
-# A tag vX.Y.Z publishes that version to npm as `latest`; vX.Y.Z-rc.N (any
-# version with a dash) goes to `next`, which no site gets unless it asks.
+# A tag vX.Y.Z stages that version on npm for `latest`; vX.Y.Z-rc.N (any
+# version with a dash) for `next`, which no site gets unless it asks.
 # npm trusts this workflow (trusted publishing): there is no token anywhere.
+# It may only stage: a maintainer approves each version on npmjs.com, with
+# their security key, before anyone can install it.
 on:
   push:
     tags: ['v*']
@@ -29,9 +31,9 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps --only-shell chromium
       - run: npm test
-      - name: Publish
+      - name: Stage for approval on npmjs.com
         run: |
           case "$GITHUB_REF_NAME" in
-            *-*) npm publish --tag next ;;
-            *) npm publish ;;
+            *-*) npm stage publish --tag next ;;
+            *) npm stage publish ;;
           esac

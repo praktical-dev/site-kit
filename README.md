@@ -51,5 +51,6 @@ npm run test:sites   # the kit inside each of our sites, and axe-core (WCAG 2.1 
 ## Release
 
 1. Raise `version` in `package.json`, commit, and push a tag `v` + that version.
-2. GitHub Actions tests and publishes it: `vX.Y.Z` to npm's `latest`, `vX.Y.Z-rc.N` to `next` (try it on a site with `npm i @praktical/site-kit@next`).
-3. Sites get `latest` through Dependabot pull requests.
+2. GitHub Actions tests it and stages it on npm: `vX.Y.Z` for `latest`, `vX.Y.Z-rc.N` for `next` (try it on a site with `npm i @praktical/site-kit@next`).
+3. A maintainer approves the staged version on npmjs.com, with their security key. Only then can anyone install it.
+4. Sites get `latest` through Dependabot pull requests.
