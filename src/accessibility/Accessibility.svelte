@@ -26,7 +26,11 @@
 		['links', 'pk-a11y-links'],
 		['readable', 'pk-a11y-readable'],
 		['animations', 'pk-a11y-still'],
-		['cursor', 'pk-a11y-cursor']
+		['cursor', 'pk-a11y-cursor'],
+		['spacing', 'pk-a11y-spacing'],
+		['guide', 'pk-a11y-guide'],
+		['focus', 'pk-a11y-focus'],
+		['images', 'pk-a11y-images']
 	] as const;
 	type Toggle = (typeof TOGGLES)[number][0];
 
@@ -35,7 +39,8 @@
 	let rtl = $derived(RTL.includes(pageLang as Lang));
 	let open = $state(false);
 	let size = $state(0);
-	let on = $state<Record<Toggle, boolean>>({ contrast: false, grayscale: false, links: false, readable: false, animations: false, cursor: false });
+	let on = $state<Record<Toggle, boolean>>({ contrast: false, grayscale: false, links: false, readable: false, animations: false, cursor: false, spacing: false, guide: false, focus: false, images: false });
+	let guideY = $state(-100);
 	let trigger: HTMLButtonElement;
 	let panel = $state<HTMLElement>();
 
@@ -98,7 +103,10 @@
 	});
 </script>
 
-<svelte:window onkeydown={(e) => open && e.key === 'Escape' && toggle(false)} />
+<svelte:window
+	onkeydown={(e) => open && e.key === 'Escape' && toggle(false)}
+	onpointermove={(e) => on.guide && (guideY = e.clientY)}
+/>
 
 <div class="root" class:end={side === 'end'} dir={rtl ? 'rtl' : 'ltr'} lang={pageLang}>
 	<button bind:this={trigger} class="trigger" aria-label={t.open} aria-expanded={open} aria-controls="pk-a11y-panel" onclick={() => toggle()}>
@@ -106,6 +114,11 @@
 			<circle cx="12" cy="4.5" r="2.5" /><path d="M12 7v6" /><path d="M6 10l6 2 6-2" /><path d="M9 21l3-6 3 6" />
 		</svg>
 	</button>
+
+	{#if on.guide}
+		<!-- the reading guide: a band that follows the pointer down the page -->
+		<div class="guide" aria-hidden="true" style:top="{guideY}px"></div>
+	{/if}
 
 	{#if open}
 		<section bind:this={panel} id="pk-a11y-panel" class="panel" role="dialog" aria-labelledby="pk-a11y-title">
@@ -248,6 +261,17 @@
 		background: var(--_accent);
 		color: var(--_on-accent);
 		border-color: var(--_accent);
+	}
+	.guide {
+		position: fixed;
+		z-index: 2147481000;
+		inset-inline: 0;
+		height: 10px;
+		margin-top: 8px;
+		background: var(--_accent);
+		opacity: 0.55;
+		pointer-events: none;
+		box-shadow: 0 -2px 0 rgba(255, 255, 255, 0.8);
 	}
 	footer {
 		margin-top: 14px;

@@ -50,3 +50,17 @@ test('in Hebrew it speaks Hebrew', async ({ page }) => {
 	await page.getByRole('button', { name: 'פתיחת תפריט הנגישות' }).click();
 	await expect(page.getByRole('dialog', { name: 'נגישות' })).toBeVisible();
 });
+
+test('line spacing, focus outline and hidden images change the page; the reading guide follows the pointer', async ({ page }) => {
+	await page.goto(PAGE);
+	await page.getByRole('button', { name: 'Open the accessibility menu' }).click();
+	for (const name of ['Line spacing', 'Focus outline', 'Hide images', 'Reading guide']) await page.getByRole('button', { name }).click();
+	await expect(html(page)).toHaveClass(/pk-a11y-spacing/);
+	await expect(html(page)).toHaveClass(/pk-a11y-focus/);
+	await expect(html(page)).toHaveClass(/pk-a11y-images/);
+	expect(await page.evaluate(() => getComputedStyle(document.querySelector('p')).lineHeight)).not.toBe('normal');
+	await page.mouse.move(300, 250);
+	const guide = page.locator('praktical-accessibility .guide');
+	await expect(guide).toBeVisible();
+	expect(await guide.evaluate((el) => el.style.top)).toBe('250px');
+});

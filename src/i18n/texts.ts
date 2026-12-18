@@ -39,6 +39,10 @@ export const TEXTS = {
 			readable: 'Readable font',
 			animations: 'Stop animations',
 			cursor: 'Big cursor',
+			spacing: 'Line spacing',
+			guide: 'Reading guide',
+			focus: 'Focus outline',
+			images: 'Hide images',
 			resetAll: 'Reset all',
 			statement: 'Accessibility statement'
 		}
@@ -76,6 +80,10 @@ export const TEXTS = {
 			readable: 'גופן קריא',
 			animations: 'עצירת אנימציות',
 			cursor: 'סמן גדול',
+			spacing: 'ריווח שורות',
+			guide: 'סרגל קריאה',
+			focus: 'הדגשת מיקוד',
+			images: 'הסתרת תמונות',
 			resetAll: 'איפוס הכל',
 			statement: 'הצהרת נגישות'
 		}
@@ -113,6 +121,10 @@ export const TEXTS = {
 			readable: 'Fuente legible',
 			animations: 'Detener animaciones',
 			cursor: 'Cursor grande',
+			spacing: 'Interlineado',
+			guide: 'Guía de lectura',
+			focus: 'Resaltar el foco',
+			images: 'Ocultar imágenes',
 			resetAll: 'Restablecer todo',
 			statement: 'Declaración de accesibilidad'
 		}
@@ -150,6 +162,10 @@ export const TEXTS = {
 			readable: 'Читаемый шрифт',
 			animations: 'Остановить анимацию',
 			cursor: 'Большой курсор',
+			spacing: 'Межстрочный интервал',
+			guide: 'Линейка для чтения',
+			focus: 'Выделение фокуса',
+			images: 'Скрыть изображения',
 			resetAll: 'Сбросить все',
 			statement: 'Заявление о доступности'
 		}
