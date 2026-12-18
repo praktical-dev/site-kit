@@ -34,7 +34,7 @@
 	] as const;
 	type Toggle = (typeof TOGGLES)[number][0];
 
-	let pageLang = $state(pickLang(lang));
+	let pageLang = $state<Lang>('en'); // set from `lang` or the page on mount
 	let t = $derived(TEXTS[pageLang].a11y);
 	let rtl = $derived(RTL.includes(pageLang as Lang));
 	let open = $state(false);
@@ -94,6 +94,7 @@
 	}
 
 	onMount(() => {
+		pageLang = pickLang(lang);
 		addPageStyles();
 		load();
 		apply();
@@ -121,7 +122,7 @@
 	{/if}
 
 	{#if open}
-		<section bind:this={panel} id="pk-a11y-panel" class="panel" role="dialog" aria-labelledby="pk-a11y-title">
+		<div bind:this={panel} id="pk-a11y-panel" class="panel" role="dialog" aria-labelledby="pk-a11y-title">
 			<header>
 				<h2 id="pk-a11y-title">{t.title}</h2>
 				<button class="x" aria-label={t.close} onclick={() => toggle(false)}>×</button>
@@ -143,7 +144,7 @@
 				<button class="plain" onclick={resetAll}>{t.resetAll}</button>
 				{#if statement}<a href={statement}>{t.statement}</a>{/if}
 			</footer>
-		</section>
+		</div>
 	{/if}
 </div>
 

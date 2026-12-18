@@ -21,7 +21,7 @@
 	let { policy = '', version = '1', categories = 'analytics', lang = '' } = $props();
 
 	const host = $host();
-	let pageLang = $state(pickLang(lang));
+	let pageLang = $state<Lang>('en'); // set from `lang` or the page on mount
 	let t = $derived(TEXTS[pageLang].consent);
 	let rtl = $derived(RTL.includes(pageLang as Lang));
 	let optional = $derived(categories.split(',').map((c) => c.trim()).filter((c) => c && c !== 'essential'));
@@ -60,6 +60,7 @@
 	}
 
 	onMount(() => {
+		pageLang = pickLang(lang);
 		choice = stored(version);
 		if (choice) activate(choice.granted);
 		else banner = true;
@@ -88,7 +89,7 @@
 
 <div class="root" dir={rtl ? 'rtl' : 'ltr'} lang={pageLang}>
 	{#if banner}
-		<section class="banner" role="region" aria-labelledby="pk-consent-title" bind:clientHeight={bannerHeight}>
+		<section class="banner" aria-labelledby="pk-consent-title" bind:clientHeight={bannerHeight}>
 			<h2 id="pk-consent-title">{t.title}</h2>
 			<p>{t.text}</p>
 			<div class="choices">
@@ -109,10 +110,10 @@
 			<p class="muted">{t.settingsText} {#if policy}<a href={policy}>{t.policy}</a>{/if}</p>
 			<ul>
 				<li>
-					<label>
+					<div class="row">
 						<span><strong>{t.categories.essential[0]}</strong><small>{t.categories.essential[1]}</small></span>
 						<span class="on">{t.alwaysOn}</span>
-					</label>
+					</div>
 				</li>
 				{#each optional as category (category)}
 					<li>
@@ -269,7 +270,8 @@
 	li + li {
 		border-top: 1px solid var(--_line);
 	}
-	label {
+	label,
+	.row {
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
@@ -277,7 +279,8 @@
 		padding: 12px 0;
 		cursor: pointer;
 	}
-	label span:first-child {
+	label span:first-child,
+	.row span:first-child {
 		display: grid;
 		gap: 2px;
 	}

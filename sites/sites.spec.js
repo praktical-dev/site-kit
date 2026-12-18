@@ -15,7 +15,7 @@ async function watchTrackers(page) {
 	return asked;
 }
 
-const banner = (page) => page.locator('praktical-consent section[role="region"]');
+const banner = (page) => page.locator('praktical-consent section.banner');
 const choice = (page, name) => page.locator(`praktical-consent .banner [data-choice="${name}"]`);
 
 for (const site of SITES) {

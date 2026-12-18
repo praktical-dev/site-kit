@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 const PAGE = '/tests/page.html';
-const banner = (page) => page.locator('praktical-consent section[role="region"]');
+const banner = (page) => page.locator('praktical-consent section.banner');
 const choice = (page, name) => page.locator(`praktical-consent [data-choice="${name}"]`).first();
 
 async function watchAnalytics(page) {
