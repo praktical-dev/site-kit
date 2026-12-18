@@ -25,7 +25,8 @@
 		"dev": "vite",
 		"build": "vite build && esbuild dist/site-kit.js --minify --format=esm --allow-overwrite --outfile=dist/site-kit.js && cp src/site-kit.d.ts dist/site-kit.d.ts",
 		"test": "npm run build && playwright test",
-		"test:sites": "playwright test -c playwright.sites.config.js"
+		"test:sites": "playwright test -c playwright.sites.config.js",
+		"prepublishOnly": "npm run build"
 	},
 	"devDependencies": {
 		"@axe-core/playwright": "^4.14.1",
@@ -35,5 +36,8 @@
 		"typescript": "^5.9.3",
 		"vite": "^6.4.4"
 	},
-	"types": "./dist/site-kit.d.ts"
+	"types": "./dist/site-kit.d.ts",
+	"engines": {
+		"node": ">=22"
+	}
 }

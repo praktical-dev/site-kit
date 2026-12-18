@@ -47,3 +47,9 @@ npm run dev     # the demo: http://localhost:5180/demo/
 npm test        # build, then the browser tests, headless
 npm run test:sites   # the kit inside each of our sites, and axe-core (WCAG 2.1 AA) on their pages; sites built first
 ```
+
+## Release
+
+1. Raise `version` in `package.json`, commit, and push a tag `v` + that version.
+2. GitHub Actions tests and publishes it: `vX.Y.Z` to npm's `latest`, `vX.Y.Z-rc.N` to `next` (try it on a site with `npm i @praktical/site-kit@next`).
+3. Sites get `latest` through Dependabot pull requests.

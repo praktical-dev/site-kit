@@ -1,0 +1,37 @@
+name: Release
+
+# A tag vX.Y.Z publishes that version to npm as `latest`; vX.Y.Z-rc.N (any
+# version with a dash) goes to `next`, which no site gets unless it asks.
+# npm trusts this workflow (trusted publishing): there is no token anywhere.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          cache: npm
+      - run: npm install -g npm@latest
+      - name: The tag is the package's version
+        run: |
+          test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME" \
+            || { echo "Tag $GITHUB_REF_NAME but package.json says $(node -p "require('./package.json').version")"; exit 1; }
+      - run: npm ci
+      - run: npx playwright install --with-deps --only-shell chromium
+      - run: npm test
+      - name: Publish
+        run: |
+          case "$GITHUB_REF_NAME" in
+            *-*) npm publish --tag next ;;
+            *) npm publish ;;
+          esac
