@@ -24,6 +24,7 @@ test('settings change the page and are remembered', async ({ page }) => {
 	await expect(html(page)).toHaveClass(/pk-a11y-links/);
 	await expect(html(page)).toHaveClass(/pk-a11y-grayscale/);
 	expect(await page.evaluate(() => document.documentElement.style.fontSize)).toBe('112.5%');
+	expect(await page.evaluate(() => document.documentElement.style.getPropertyValue('--pk-text-scale'))).toBe('1.125');
 	expect(await page.evaluate(() => getComputedStyle(document.documentElement).filter)).toContain('grayscale');
 	await page.reload();
 	await expect(html(page)).toHaveClass(/pk-a11y-links/);

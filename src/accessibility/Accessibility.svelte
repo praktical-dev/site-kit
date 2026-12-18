@@ -42,6 +42,9 @@
 	function apply() {
 		const html = document.documentElement;
 		html.style.fontSize = size ? `${100 + size * 12.5}%` : '';
+		// for sites sized in px: font-size: calc(16px * var(--pk-text-scale, 1))
+		if (size) html.style.setProperty('--pk-text-scale', String(1 + size * 0.125));
+		else html.style.removeProperty('--pk-text-scale');
 		for (const [name, cls] of TOGGLES) html.classList.toggle(cls, on[name]);
 		html.classList.toggle('pk-a11y-site-contrast', contrast === 'site');
 		try {

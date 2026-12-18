@@ -12,7 +12,10 @@
 		"dist"
 	],
 	"exports": {
-		".": "./dist/site-kit.js"
+		".": {
+			"types": "./dist/site-kit.d.ts",
+			"default": "./dist/site-kit.js"
+		}
 	},
 	"module": "./dist/site-kit.js",
 	"publishConfig": {
@@ -20,7 +23,7 @@
 	},
 	"scripts": {
 		"dev": "vite",
-		"build": "vite build && esbuild dist/site-kit.js --minify --format=esm --allow-overwrite --outfile=dist/site-kit.js",
+		"build": "vite build && esbuild dist/site-kit.js --minify --format=esm --allow-overwrite --outfile=dist/site-kit.js && cp src/site-kit.d.ts dist/site-kit.d.ts",
 		"test": "npm run build && playwright test"
 	},
 	"devDependencies": {
@@ -29,5 +32,6 @@
 		"svelte": "^5.57.2",
 		"typescript": "^5.9.3",
 		"vite": "^6.4.4"
-	}
+	},
+	"types": "./dist/site-kit.d.ts"
 }

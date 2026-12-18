@@ -17,8 +17,8 @@ Both speak English, Hebrew (right to left), Spanish and Russian, following the p
 <praktical-consent policy="/cookies" version="2026-12-18" categories="analytics"></praktical-consent>
 <praktical-accessibility statement="/accessibility"></praktical-accessibility>
 
-<!-- in the footer: reopens the choice -->
-<a href="#" data-praktical-consent="open">Cookie settings</a>
+<!-- in the footer: reopens the choice; shown once the kit has loaded -->
+<button type="button" data-praktical-consent="open" hidden>Cookie settings</button>
 ```
 
 Load it once: `import('@praktical/site-kit')` in the browser (SvelteKit: in `onMount` of the root layout), or copy `dist/site-kit.js` and `<script type="module" src="/site-kit.js">`.
@@ -32,6 +32,8 @@ Load it once: `import('@praktical/site-kit')` in the browser (SvelteKit: in `onM
 | `contrast` | accessibility | `filter` (default) or `site`: the site styles `html.pk-a11y-contrast` itself |
 | `side` | accessibility | `start` (default) or `end` of the screen |
 | `lang` | both | `en`, `he`, `es`, `ru`; default: the page's language |
+
+Text size changes the root font size, and sets `--pk-text-scale` (1, 1.125, …) for sites sized in px: `calc(16px * var(--pk-text-scale, 1))`.
 
 Looks follow the site through CSS variables on `:root`: `--pk-accent`, `--pk-on-accent`, `--pk-surface`, `--pk-text`, `--pk-muted`, `--pk-line`, `--pk-radius`, `--pk-font`.
 
