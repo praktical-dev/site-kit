@@ -1,0 +1,33 @@
+{
+	"name": "@praktical/site-kit",
+	"version": "0.1.0",
+	"description": "Praktical's shared website components: cookie consent and accessibility, as Web Components.",
+	"type": "module",
+	"license": "UNLICENSED",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/praktical-dev/site-kit.git"
+	},
+	"files": [
+		"dist"
+	],
+	"exports": {
+		".": "./dist/site-kit.js"
+	},
+	"module": "./dist/site-kit.js",
+	"publishConfig": {
+		"access": "public"
+	},
+	"scripts": {
+		"dev": "vite",
+		"build": "vite build && esbuild dist/site-kit.js --minify --format=esm --allow-overwrite --outfile=dist/site-kit.js",
+		"test": "npm run build && playwright test"
+	},
+	"devDependencies": {
+		"@playwright/test": "^1.57.0",
+		"@sveltejs/vite-plugin-svelte": "^5.1.1",
+		"svelte": "^5.57.2",
+		"typescript": "^5.9.3",
+		"vite": "^6.4.4"
+	}
+}

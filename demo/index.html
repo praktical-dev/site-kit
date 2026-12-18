@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Praktical site kit</title>
+		<style>
+			body { font-family: system-ui, sans-serif; max-width: 46rem; margin: 3rem auto; padding: 0 1rem; color: #1f2937; }
+			nav button { margin-inline-end: 0.5rem; }
+			footer { margin-top: 4rem; padding-top: 1rem; border-top: 1px solid #ddd; display: flex; gap: 1rem; }
+			.state { background: #f3f4f6; padding: 0.75rem 1rem; border-radius: 8px; font-family: ui-monospace, monospace; font-size: 13px; }
+		</style>
+		<!-- Held back until the visitor accepts analytics. -->
+		<script type="text/plain" data-consent="analytics">
+			window.analyticsRan = (window.analyticsRan || 0) + 1;
+			document.dispatchEvent(new Event('analytics-ran'));
+		</script>
+		<script type="text/plain" data-consent="analytics" src="https://analytics.example.test/static/array.js" async></script>
+		<script type="module" src="../src/index.ts"></script>
+	</head>
+	<body>
+		<h1>Praktical site kit</h1>
+		<p>The cookie banner and the accessibility menu, as every site gets them. <a href="#links">A link</a> to see highlighting.</p>
+		<nav aria-label="Language">
+			<button onclick="document.documentElement.lang='en';document.documentElement.dir='ltr'">English</button>
+			<button onclick="document.documentElement.lang='he';document.documentElement.dir='rtl'">עברית</button>
+			<button onclick="document.documentElement.lang='es';document.documentElement.dir='ltr'">Español</button>
+			<button onclick="document.documentElement.lang='ru';document.documentElement.dir='ltr'">Русский</button>
+		</nav>
+		<h2>State</h2>
+		<p class="state" id="state">No choice yet. Analytics hasn't run.</p>
+		<script>
+			const show = () => {
+				const c = window.prakticalConsent?.get();
+				document.getElementById('state').textContent =
+					(c ? 'Choice: ' + JSON.stringify(c.granted) : 'No choice yet.') + ' Analytics ran: ' + (window.analyticsRan || 0) + ' time(s).';
+			};
+			window.addEventListener('praktical-consent', () => setTimeout(show));
+			document.addEventListener('analytics-ran', show);
+			setTimeout(show, 300);
+		</script>
+		<footer>
+			<a href="#cookies">Cookie notice</a>
+			<a href="#" data-praktical-consent="open" hidden>Cookie settings</a>
+			<a href="#accessibility">Accessibility statement</a>
+		</footer>
+		<praktical-consent policy="#cookies" version="2026-12-18" categories="analytics"></praktical-consent>
+		<praktical-accessibility statement="#accessibility"></praktical-accessibility>
+	</body>
+</html>
