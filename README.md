@@ -45,4 +45,5 @@ In the page's code: `window.prakticalConsent.allowed('analytics')`, `window.prak
 npm install
 npm run dev     # the demo: http://localhost:5180/demo/
 npm test        # build, then the browser tests, headless
+npm run test:sites   # the kit inside each of our sites, and axe-core (WCAG 2.1 AA) on their pages; sites built first
 ```
