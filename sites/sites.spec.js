@@ -15,12 +15,30 @@ async function watchTrackers(page) {
 	return asked;
 }
 
+// The same address on the site's local server.
+function local(site, href) {
+	const url = new URL(href);
+	return site.url + url.pathname + url.search;
+}
+
 const banner = (page) => page.locator('praktical-consent section.banner');
 const choice = (page, name) => page.locator(`praktical-consent .banner [data-choice="${name}"]`);
 
 for (const site of SITES) {
 	test.describe(site.name, () => {
-		test.use({ baseURL: site.url });
+		// A site with a `host` opens as https://<host>, so its analytics runs as
+		// it would in production: every request to that origin is answered by
+		// the local server. Nothing else under that domain resolves (see
+		// playwright.sites.config.js), so no test can reach the real site or
+		// its analytics.
+		test.use({ baseURL: site.host ? `https://${site.host}` : site.url });
+		if (site.host) {
+			test.beforeEach(async ({ context }) => {
+				await context.route(`https://${site.host}/**`, async (route) => {
+					route.fulfill({ response: await route.fetch({ url: local(site, route.request().url()) }) });
+				});
+			});
+		}
 
 		test('asks first, with three choices, and loads no tracker before', async ({ page }) => {
 			const asked = await watchTrackers(page);
@@ -33,10 +51,10 @@ for (const site of SITES) {
 
 		test('the banner and the menu link to pages that exist', async ({ page, request }) => {
 			await page.goto('/');
-			const policy = await page.locator('praktical-consent .banner a.policy').getAttribute('href');
+			const policy = local(site, await page.locator('praktical-consent .banner a.policy').evaluate((a) => a.href));
 			expect((await request.get(policy)).status(), `cookie notice ${policy}`).toBe(200);
 			await page.locator('praktical-accessibility .trigger').click();
-			const statement = await page.locator('praktical-accessibility .panel a').getAttribute('href');
+			const statement = local(site, await page.locator('praktical-accessibility .panel a').evaluate((a) => a.href));
 			expect((await request.get(statement)).status(), `accessibility statement ${statement}`).toBe(200);
 		});
 
