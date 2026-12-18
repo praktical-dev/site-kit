@@ -161,8 +161,9 @@
 		inset-inline-start: auto;
 		inset-inline-end: 20px;
 	}
+	/* above the cookie card while it shows (it shares the corner) */
 	.trigger {
-		bottom: 20px;
+		bottom: calc(20px + var(--pk-consent-height, 0px));
 		width: 52px;
 		height: 52px;
 		border-radius: 50%;
@@ -180,7 +181,7 @@
 		height: 28px;
 	}
 	.panel {
-		bottom: 84px;
+		bottom: calc(84px + var(--pk-consent-height, 0px));
 		width: min(20rem, calc(100vw - 40px));
 		max-height: calc(100vh - 110px);
 		overflow: auto;

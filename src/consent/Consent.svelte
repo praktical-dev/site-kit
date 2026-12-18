@@ -28,6 +28,7 @@
 
 	let choice = $state<Choice | null>(null);
 	let banner = $state(false);
+	let bannerHeight = $state(0);
 	let picks = $state<Record<string, boolean>>({});
 	let dialog: HTMLDialogElement;
 
@@ -42,6 +43,14 @@
 		if (withdrawn.length) location.reload(); // what already runs can't be unloaded
 		else activate(granted);
 	}
+
+	// While the card shows, the page knows its height: the accessibility
+	// button, in the same corner, stands above it.
+	$effect(() => {
+		const root = document.documentElement.style;
+		if (banner && bannerHeight) root.setProperty('--pk-consent-height', `${bannerHeight + 16}px`);
+		else root.removeProperty('--pk-consent-height');
+	});
 
 	const all = (value: boolean) => Object.fromEntries(optional.map((c) => [c, value]));
 
@@ -79,19 +88,15 @@
 
 <div class="root" dir={rtl ? 'rtl' : 'ltr'} lang={pageLang}>
 	{#if banner}
-		<section class="banner" role="region" aria-labelledby="pk-consent-title">
-			<div class="words">
-				<h2 id="pk-consent-title">{t.title}</h2>
-				<p>
-					{t.text}
-					{#if policy}<a href={policy}>{t.policy}</a>{/if}
-				</p>
-			</div>
-			<div class="actions stacked">
+		<section class="banner" role="region" aria-labelledby="pk-consent-title" bind:clientHeight={bannerHeight}>
+			<h2 id="pk-consent-title">{t.title}</h2>
+			<p>{t.text}</p>
+			<div class="choices">
 				<button class="solid" data-choice="all" onclick={() => decide(all(true))}>{t.acceptAll}</button>
 				<button class="solid" data-choice="essential" onclick={() => decide(all(false))}>{t.essentialOnly}</button>
-				<button class="plain" data-choice="customize" onclick={open}>{t.customize}</button>
+				<button class="plain wide" data-choice="customize" onclick={open}>{t.customize}</button>
 			</div>
+			{#if policy}<a class="policy" href={policy}>{t.policy}</a>{/if}
 		</section>
 	{/if}
 
@@ -160,40 +165,44 @@
 	.banner {
 		position: fixed;
 		z-index: 2147483000;
-		inset-inline: 16px;
+		inset-inline-start: 16px;
 		bottom: 16px;
-		max-width: 52rem;
-		display: grid;
-		grid-template-columns: 1fr 13rem;
-		gap: 12px 24px;
-		align-items: center;
-		margin-inline: auto;
-		padding: 18px 20px;
+		width: min(21rem, calc(100vw - 32px));
+		box-sizing: border-box;
+		padding: 18px 18px 14px;
 		background: var(--_surface);
 		border: 1px solid var(--_line);
 		border-radius: var(--_radius);
 		box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+		font-size: 14px;
+	}
+	/* Accept all and Essential only side by side and alike; Customize under them */
+	.choices {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 8px;
+		margin-top: 14px;
+	}
+	.choices .wide {
+		grid-column: 1 / -1;
+	}
+	.choices button {
+		min-height: 38px;
+		padding: 7px 10px;
+	}
+	.policy {
+		display: block;
+		margin-top: 12px;
+		padding-top: 10px;
+		border-top: 1px solid var(--_line);
+		font-size: 0.9em;
+		color: var(--_muted);
 	}
 	.actions {
 		display: flex;
 		flex-wrap: wrap;
 		gap: 8px;
 		margin-top: 14px;
-	}
-	/* the banner's choices: one above the other, beside the text, so it stays short */
-	.actions.stacked {
-		flex-direction: column;
-		margin-top: 0;
-	}
-	.actions.stacked button {
-		width: 100%;
-		min-height: 36px;
-		padding-block: 7px;
-	}
-	@media (max-width: 40rem) {
-		.banner {
-			grid-template-columns: 1fr;
-		}
 	}
 	button {
 		font: inherit;

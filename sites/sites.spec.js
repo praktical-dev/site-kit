@@ -33,7 +33,7 @@ for (const site of SITES) {
 
 		test('the banner and the menu link to pages that exist', async ({ page, request }) => {
 			await page.goto('/');
-			const policy = await page.locator('praktical-consent .banner a').getAttribute('href');
+			const policy = await page.locator('praktical-consent .banner a.policy').getAttribute('href');
 			expect((await request.get(policy)).status(), `cookie notice ${policy}`).toBe(200);
 			await page.locator('praktical-accessibility .trigger').click();
 			const statement = await page.locator('praktical-accessibility .panel a').getAttribute('href');
