@@ -24,7 +24,8 @@
 	"scripts": {
 		"dev": "vite",
 		"build": "vite build && esbuild dist/site-kit.js --minify --format=esm --allow-overwrite --outfile=dist/site-kit.js && cp src/site-kit.d.ts dist/site-kit.d.ts",
-		"test": "npm run build && playwright test"
+		"test": "npm run build && playwright test",
+		"test:sites": "playwright test -c playwright.sites.config.js"
 	},
 	"devDependencies": {
 		"@playwright/test": "^1.57.0",
