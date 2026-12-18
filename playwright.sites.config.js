@@ -6,5 +6,5 @@ export default defineConfig({
 	testDir: 'sites',
 	use: { headless: true },
 	workers: 4,
-	webServer: SITES.map((site) => ({ command: site.serve, cwd: site.dir, url: site.url, reuseExistingServer: false }))
+	webServer: SITES.map((site) => ({ command: site.serve, cwd: site.dir, url: site.url, reuseExistingServer: true }))
 });

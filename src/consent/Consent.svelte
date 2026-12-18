@@ -80,12 +80,14 @@
 <div class="root" dir={rtl ? 'rtl' : 'ltr'} lang={pageLang}>
 	{#if banner}
 		<section class="banner" role="region" aria-labelledby="pk-consent-title">
-			<h2 id="pk-consent-title">{t.title}</h2>
-			<p>
-				{t.text}
-				{#if policy}<a href={policy}>{t.policy}</a>{/if}
-			</p>
-			<div class="actions">
+			<div class="words">
+				<h2 id="pk-consent-title">{t.title}</h2>
+				<p>
+					{t.text}
+					{#if policy}<a href={policy}>{t.policy}</a>{/if}
+				</p>
+			</div>
+			<div class="actions stacked">
 				<button class="solid" data-choice="all" onclick={() => decide(all(true))}>{t.acceptAll}</button>
 				<button class="solid" data-choice="essential" onclick={() => decide(all(false))}>{t.essentialOnly}</button>
 				<button class="plain" data-choice="customize" onclick={open}>{t.customize}</button>
@@ -160,7 +162,11 @@
 		z-index: 2147483000;
 		inset-inline: 16px;
 		bottom: 16px;
-		max-width: 40rem;
+		max-width: 52rem;
+		display: grid;
+		grid-template-columns: 1fr 13rem;
+		gap: 12px 24px;
+		align-items: center;
 		margin-inline: auto;
 		padding: 18px 20px;
 		background: var(--_surface);
@@ -173,6 +179,21 @@
 		flex-wrap: wrap;
 		gap: 8px;
 		margin-top: 14px;
+	}
+	/* the banner's choices: one above the other, beside the text, so it stays short */
+	.actions.stacked {
+		flex-direction: column;
+		margin-top: 0;
+	}
+	.actions.stacked button {
+		width: 100%;
+		min-height: 36px;
+		padding-block: 7px;
+	}
+	@media (max-width: 40rem) {
+		.banner {
+			grid-template-columns: 1fr;
+		}
 	}
 	button {
 		font: inherit;
