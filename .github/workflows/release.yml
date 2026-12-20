@@ -14,7 +14,22 @@ permissions:
   id-token: write
 
 jobs:
+  # GitGrit checks this commit against our standards; a Required one failing
+  # (or no score) fails CI, and nothing is published.
+  gitgrit:
+    name: GitGrit
+    runs-on: ubuntu-latest
+    if: github.event.pull_request.head.repo.fork != true  # forks get no secrets
+    steps:
+      - run: curl -fsSL https://gitgrit.dev/install.sh | sh
+      - run: ~/.local/bin/gitgrit check --project "$GITHUB_REPOSITORY" --branch "$BRANCH" --sha "$SHA" --wait
+        env:
+          GITGRIT_TOKEN: ${{ secrets.GITGRIT_TOKEN }}
+          BRANCH: ${{ github.head_ref || (github.ref_type == 'tag' && github.event.repository.default_branch) || github.ref_name }}
+          SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+
   publish:
+    needs: gitgrit
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
