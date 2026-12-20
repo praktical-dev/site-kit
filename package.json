@@ -3,7 +3,7 @@
 	"version": "0.1.1-rc.0",
 	"description": "Praktical's shared website components: cookie consent and accessibility, as Web Components.",
 	"type": "module",
-	"license": "UNLICENSED",
+	"license": "MIT",
 	"repository": {
 		"type": "git",
 		"url": "git+https://github.com/praktical-dev/site-kit.git"
