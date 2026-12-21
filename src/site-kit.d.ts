@@ -1,4 +1,4 @@
-// Importing the package defines the two custom elements; it exports nothing.
+// Importing the package defines the three custom elements; it exports nothing.
 export {};
 
 export interface PrakticalConsentChoice {

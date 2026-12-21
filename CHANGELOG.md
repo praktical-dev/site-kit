@@ -5,6 +5,8 @@ All notable changes to `@praktical/site-kit`. The format follows
 
 ## Unreleased
 
+- `<praktical-credit>`: "Built by Praktical" for a site's footer, linking to praktical.dev in the page's language,
+  tagged with the site it is on.
 - Licensed under MIT (was unlicensed): `LICENSE`, and `license` in `package.json`.
 - Agent instructions (`CLAUDE.md`) and this changelog.
 - CI: GitGrit checks every commit, and a release waits for it.
