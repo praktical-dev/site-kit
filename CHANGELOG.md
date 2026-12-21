@@ -5,6 +5,8 @@ All notable changes to `@praktical/site-kit`. The format follows
 
 ## Unreleased
 
+## 0.2.0 - 2026-12-21
+
 - `<praktical-credit>`: "Built by Praktical" for a site's footer, linking to praktical.dev in the page's language,
   tagged with the site it is on. A backlink unless the site sets `nofollow`.
 - Licensed under MIT (was unlicensed): `LICENSE`, and `license` in `package.json`.
