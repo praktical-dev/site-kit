@@ -1,7 +1,8 @@
 # @praktical/site-kit
 
 Praktical's shared website components, published on npm as `@praktical/site-kit`: the cookie banner
-(`<praktical-consent>`) and the accessibility menu (`<praktical-accessibility>`), as Web Components built with Svelte.
+(`<praktical-consent>`), the accessibility menu (`<praktical-accessibility>`) and the footer credit
+(`<praktical-credit>`), as Web Components built with Svelte.
 Our sites (praktical.dev, kfirzvi.com, michalidel.com, balancedbonddogs.com, gitgrit.dev) load it. Maintained only by
 us: no outside contributions.
 
@@ -10,7 +11,7 @@ changes, change it there, not here.
 
 ## Where things live
 
-- `src/consent/`, `src/accessibility/`: one folder per component. `src/i18n/`: their texts in en, he, es, ru.
+- `src/consent/`, `src/accessibility/`, `src/credit/`: one folder per component. `src/i18n/`: their texts in en, he, es, ru.
 - `src/index.ts`: registers the elements. `src/site-kit.d.ts`: the types sites import; keep it in step.
 - `tests/`: the components on a test page, in a headless browser (Playwright).
 - `sites/`: the kit inside each of our sites, served locally, plus axe-core (WCAG 2.1 A and AA) on their pages.

@@ -7,6 +7,10 @@ export const RTL: Lang[] = ['he'];
 
 export const TEXTS = {
 	en: {
+		credit: {
+			builtBy: 'Built by',
+			newTab: '(opens in a new tab)'
+		},
 		consent: {
 			title: 'Cookies on this site',
 			text: 'We use essential cookies to make the site work. With your consent we also use analytics, to see how the site is used and make it better.',
@@ -48,6 +52,10 @@ export const TEXTS = {
 		}
 	},
 	he: {
+		credit: {
+			builtBy: 'נבנה על ידי',
+			newTab: '(נפתח בלשונית חדשה)'
+		},
 		consent: {
 			title: 'עוגיות באתר',
 			text: 'אנחנו משתמשים בעוגיות חיוניות כדי שהאתר יעבוד. בהסכמתך נשתמש גם בעוגיות סטטיסטיקה, כדי לראות איך משתמשים באתר ולשפר אותו.',
@@ -89,6 +97,10 @@ export const TEXTS = {
 		}
 	},
 	es: {
+		credit: {
+			builtBy: 'Hecho por',
+			newTab: '(se abre en una pestaña nueva)'
+		},
 		consent: {
 			title: 'Cookies en este sitio',
 			text: 'Usamos cookies esenciales para que el sitio funcione. Con tu consentimiento también usamos cookies de analítica, para ver cómo se usa el sitio y mejorarlo.',
@@ -130,6 +142,10 @@ export const TEXTS = {
 		}
 	},
 	ru: {
+		credit: {
+			builtBy: 'Сделано в',
+			newTab: '(откроется в новой вкладке)'
+		},
 		consent: {
 			title: 'Файлы cookie на сайте',
 			text: 'Мы используем необходимые файлы cookie, чтобы сайт работал. С вашего согласия мы также используем аналитику, чтобы видеть, как используется сайт, и улучшать его.',
