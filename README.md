@@ -35,6 +35,7 @@ Load it once: `import('@praktical/site-kit')` in the browser (SvelteKit: in `onM
 | `statement` | accessibility | Link to the accessibility statement (default `/accessibility`) |
 | `contrast` | accessibility | `filter` (default) or `site`: the site styles `html.pk-a11y-contrast` itself |
 | `side` | accessibility | `start` (default) or `end` of the screen |
+| `nofollow` | credit | Tell search engines not to count the link. Off by default: our sites and our clients' count as backlinks, with the clients' consent |
 | `lang` | all | `en`, `he`, `es`, `ru`; default: the page's language |
 
 Text size changes the root font size, and sets `--pk-text-scale` (1, 1.125, …) for sites sized in px: `calc(16px * var(--pk-text-scale, 1))`.

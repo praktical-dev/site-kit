@@ -2,7 +2,8 @@
 	customElement={{
 		tag: 'praktical-credit',
 		props: {
-			lang: { type: 'String' }
+			lang: { type: 'String' },
+			nofollow: { type: 'Boolean' }
 		}
 	}}
 />
@@ -12,11 +13,12 @@
 	// praktical.dev in the page's language. It takes the footer's colour and font,
 	// and tags the link so praktical.dev's analytics can tell which site sent the
 	// visitor. The icon is inline: the site asks our server for nothing.
+	// The link counts for search engines unless the site sets `nofollow`.
 	import { onMount } from 'svelte';
 	import { TEXTS, RTL, pickLang, type Lang } from '../i18n/texts';
 	import { ICON } from './icon';
 
-	let { lang = '' } = $props();
+	let { lang = '', nofollow = false } = $props();
 
 	let pageLang = $state<Lang>('en'); // set from `lang` or the page on mount
 	let source = $state('');
@@ -40,7 +42,7 @@
 </script>
 
 <!-- rel without noreferrer: praktical.dev should see which site the visitor came from -->
-<a {href} target="_blank" rel="noopener" dir={rtl ? 'rtl' : 'ltr'} lang={pageLang}>
+<a {href} target="_blank" rel={nofollow ? 'noopener nofollow' : 'noopener'} dir={rtl ? 'rtl' : 'ltr'} lang={pageLang}>
 	<span>{t.builtBy}</span>
 	<img src={ICON} alt="" width="18" height="18" />
 	<strong>Praktical</strong>

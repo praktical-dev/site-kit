@@ -12,6 +12,14 @@ test('the credit links to praktical.dev in English, tagged with the site it is o
 	await expect(link).toHaveAttribute('target', '_blank');
 	// the referrer must reach praktical.dev
 	expect(await link.getAttribute('rel')).not.toContain('noreferrer');
+	// a backlink by default
+	expect(await link.getAttribute('rel')).not.toContain('nofollow');
+});
+
+test('with nofollow, search engines are told not to count the link', async ({ page }) => {
+	await page.goto(PAGE);
+	await page.locator('praktical-credit').evaluate((el) => el.setAttribute('nofollow', ''));
+	await expect(page.getByRole('link', { name: /Built by Praktical/ })).toHaveAttribute('rel', 'noopener nofollow');
 });
 
 test('in Hebrew it speaks Hebrew and links to the Hebrew site', async ({ page }) => {
